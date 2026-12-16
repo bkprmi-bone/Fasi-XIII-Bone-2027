@@ -1099,20 +1099,19 @@
                 <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-xl bg-emerald-900 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="handleAdminLoginSubmit(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Username Admin</label>
-                    <input type="text" id="adminUsernameInput" required value="adminbone" placeholder="Masukkan username admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Password Admin</label>
-                    <input type="password" id="adminPasswordInput" required value="fasi2027" placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
-                </div>
-                <p class="text-[11px] text-slate-500">Default: <code>adminbone</code> / <code>fasi2027</code></p>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl border text-xs font-semibold">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">Masuk Sebagai Admin</button>
-                </div>
-            </form>
+    <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">Username Admin</label>
+        <input type="text" id="adminUsernameInput" required placeholder="Masukkan username admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+    </div>
+    <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">Password Admin</label>
+        <input type="password" id="adminPasswordInput" required placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl border text-xs font-semibold">Batal</button>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">Masuk Sebagai Admin</button>
+    </div>
+</form>
         </div>
     </div>
 
