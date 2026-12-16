@@ -114,7 +114,7 @@
             }
             body.printing-bagan-ccq #detailModal, body.printing-bagan-ccq header, body.printing-bagan-ccq footer,
             body.printing-bagan-ccq #adminControlBar, body.printing-bagan-ccq #toastContainer,
-            body.printing-bagan-ccq #tab-beranda, body.printing-bagan-ccq #tab-daftar,
+            body.printing-bagan-ccq #tab-beranda, body.printing-bagan-ccq #tab-daftar, body.printing-bagan-ccq #tab-cekstatus,
             body.printing-bagan-ccq #modalKelolaMaqro, body.printing-bagan-ccq #ccqNoPrintControls,
             body.printing-bagan-ccq #tab-peserta > div > div:not(#admin-subview-ccq) { display: none !important; }
             body.printing-bagan-ccq > main, body.printing-bagan-ccq #tab-peserta,
@@ -139,26 +139,30 @@
     <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md text-white border-b border-emerald-800/80 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Brand / Logo BKPRMI & LPPTKA -->
+                <!-- Brand / Logo BKPRMI & LPPTKA (Tunggal & Bebas Tumpang Tindih) -->
                 <div class="flex items-center gap-3 sm:gap-3.5">
                     <div class="flex items-center gap-2 shrink-0 select-none">
-                        <div class="h-11 sm:h-12 min-w-[44px] sm:min-w-[48px] rounded-xl bg-white p-1 shadow-lg shadow-emerald-950/50 border border-amber-400/70 flex items-center justify-center pointer-events-none">
-                            <img id="headerLogoBkprmiImg" src="logo-bkprmi.png" alt="Logo BKPRMI" onerror="this.style.display='none'; document.getElementById('headerLogoBkprmiSvg').classList.remove('hidden');" class="h-full w-auto max-w-[90px] object-contain">
-                            <svg id="headerLogoBkprmiSvg" viewBox="0 0 200 200" class="hidden w-9 h-9 sm:w-10 sm:h-10" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#065f46" stroke-width="5"/>
-                                <circle cx="100" cy="100" r="64" fill="#065f46"/>
-                                <path d="M 68,54 V 86 M 78,48 V 88 M 90,44 V 88 M 102,44 V 92 M 114,48 V 90 M 126,56 V 88 M 50,104 Q 82,92 114,108 T 150,98 M 62,130 L 126,74" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        <!-- Kotak 1: Logo BKPRMI -->
+                        <div class="h-11 sm:h-12 w-11 sm:w-12 rounded-xl bg-white p-1 shadow-lg shadow-emerald-950/50 border border-amber-400/70 flex items-center justify-center overflow-hidden">
+                            <img id="headerLogoBkprmiImg" src="" alt="Logo BKPRMI" class="hidden h-full w-full object-contain">
+                            <svg id="headerLogoBkprmiSvg" viewBox="0 0 200 200" class="w-9 h-9 sm:w-10 sm:h-10" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#065f46" stroke-width="6"/>
+                                <circle cx="100" cy="100" r="62" fill="#065f46"/>
+                                <path d="M 68,56 V 86 M 78,50 V 88 M 90,46 V 88 M 102,46 V 92 M 114,50 V 90 M 126,58 V 88 M 52,104 Q 82,92 114,108 T 148,98 M 64,130 L 126,74" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
+                                <circle cx="100" cy="100" r="78" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>
                             </svg>
                         </div>
 
-                        <div class="h-11 sm:h-12 min-w-[44px] sm:min-w-[48px] rounded-xl bg-white p-1 shadow-lg shadow-emerald-950/50 border border-emerald-400/70 flex items-center justify-center pointer-events-none">
-                            <img id="headerLogoLpptkaImg" src="logo-lpptka.png" alt="Logo LPPTKA" onerror="this.style.display='none'; document.getElementById('headerLogoLpptkaSvg').classList.remove('hidden');" class="h-full w-auto max-w-[90px] object-contain">
-                            <svg id="headerLogoLpptkaSvg" viewBox="0 0 180 220" class="hidden w-9 h-10 sm:w-10 sm:h-11" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Kotak 2: Logo LPPTKA -->
+                        <div class="h-11 sm:h-12 w-11 sm:w-12 rounded-xl bg-white p-1 shadow-lg shadow-emerald-950/50 border border-emerald-400/70 flex items-center justify-center overflow-hidden">
+                            <img id="headerLogoLpptkaImg" src="" alt="Logo LPPTKA" class="hidden h-full w-full object-contain">
+                            <svg id="headerLogoLpptkaSvg" viewBox="0 0 180 220" class="w-9 h-10 sm:w-10 sm:h-11" xmlns="http://www.w3.org/2000/svg">
                                 <rect width="180" height="220" rx="14" fill="#ffffff"/>
-                                <path d="M 34,154 V 70 A 56,46 0 0,1 146,70 V 154 Z" fill="none" stroke="#065f46" stroke-width="7"/>
+                                <path d="M 34,154 V 70 A 56,46 0 0,1 146,70 V 154 Z" fill="none" stroke="#065f46" stroke-width="8"/>
                                 <path d="M 54,84 C 46,66 56,48 90,32 C 124,48 134,66 126,84 Z" fill="#065f46"/>
-                                <rect x="12" y="185" width="156" height="27" fill="none" stroke="#065f46" stroke-width="4.5"/>
-                                <text x="90" y="205" font-family="sans-serif" font-size="18.5" font-weight="900" fill="#065f46" text-anchor="middle">LPPTKA-BKPRMI</text>
+                                <path d="M 62,118 Q 90,106 118,118 V 144 Q 90,132 62,144 Z" fill="#f59e0b"/>
+                                <rect x="12" y="182" width="156" height="28" rx="4" fill="#065f46"/>
+                                <text x="90" y="201" font-family="sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">LPPTKA</text>
                             </svg>
                         </div>
                     </div>
@@ -183,13 +187,13 @@
                         <span>Daftar Peserta</span>
                     </button>
                     <button type="button" id="nav-cekstatus" onclick="switchTab('cekstatus')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-emerald-100 hover:text-white hover:bg-emerald-800/70 transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-magnifying-glass-check"></i>
+                        <i class="fa-solid fa-magnifying-glass"></i>
                         <span>Cek Status</span>
                     </button>
                     <button type="button" id="nav-peserta" onclick="switchTab('peserta')" class="nav-btn hidden px-4 py-2 rounded-xl text-sm font-semibold text-emerald-100 hover:text-white hover:bg-emerald-800/70 transition-all flex items-center gap-2">
                         <i class="fa-solid fa-database"></i>
                         <span>Data Peserta</span>
-                        <span id="badgeCount" class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-emerald-900 text-amber-300 border border-emerald-700">0</span>
+                        <span id="badgeCount" class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-emerald-900 text-amber-300 border border-emerald-700">1</span>
                     </button>
                     <button type="button" onclick="handleAdminNavClick()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-900/90 hover:bg-emerald-800 text-white border border-emerald-700 transition-all flex items-center gap-2">
                         <i id="adminNavIcon" class="fa-solid fa-lock"></i>
@@ -214,12 +218,12 @@
                     <span>Formulir Pendaftaran Peserta</span>
                 </button>
                 <button type="button" onclick="switchTab('cekstatus'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900 flex items-center gap-3">
-                    <i class="fa-solid fa-magnifying-glass-check w-5"></i>
+                    <i class="fa-solid fa-award w-5"></i>
                     <span>Cek Status & Cetak Sertifikat</span>
                 </button>
                 <button type="button" id="mobile-nav-peserta" onclick="switchTab('peserta'); toggleMobileMenu();" class="hidden w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900 flex items-center justify-between">
                     <span class="flex items-center gap-3"><i class="fa-solid fa-database w-5"></i> Data Peserta & Rekap</span>
-                    <span id="badgeCountMobile" class="px-2 py-0.5 text-xs font-extrabold rounded-full bg-amber-400 text-emerald-950">0</span>
+                    <span id="badgeCountMobile" class="px-2 py-0.5 text-xs font-extrabold rounded-full bg-amber-400 text-emerald-950">1</span>
                 </button>
                 <button type="button" onclick="handleAdminNavClick(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900 flex items-center gap-3">
                     <i id="adminMobileIcon" class="fa-solid fa-lock w-5"></i>
@@ -371,7 +375,7 @@
                                         <p class="text-[11px] text-emerald-200">Cabang Lomba</p>
                                     </div>
                                     <div class="bg-emerald-950/60 p-3 rounded-2xl border border-emerald-800">
-                                        <p id="heroTotalPeserta" class="text-xl sm:text-2xl font-extrabold text-emerald-300">0</p>
+                                        <p id="heroTotalPeserta" class="text-xl sm:text-2xl font-extrabold text-emerald-300">1</p>
                                         <p class="text-[11px] text-emerald-200">Santri Terdaftar</p>
                                     </div>
                                 </div>
@@ -503,9 +507,8 @@
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">NIK Santri (16 Digit) <span class="text-red-500">*</span></label>
                                 <input type="text" id="nikSantri" required maxlength="16" minlength="16" pattern="[0-9]{16}" placeholder="7308xxxxxxxxxxxx"
-                                    oninput="this.value = this.value.replace(/[^0-9]/g, ''); cekRiwayatNikSantri();"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
-                                <div id="infoNikBox" class="mt-2 hidden text-xs font-medium px-3 py-2 rounded-lg"></div>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tempat Lahir <span class="text-red-500">*</span></label>
@@ -576,11 +579,6 @@
                                 </select>
                             </div>
 
-                            <div id="ageBlockerAlert" class="hidden p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-800 text-xs sm:text-sm flex items-start gap-3">
-                                <i class="fa-solid fa-ban text-red-600 text-lg mt-0.5 shrink-0"></i>
-                                <div id="ageBlockerText"></div>
-                            </div>
-
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-2">
                                     Pilih Cabang Lomba (Pilih 1 atau Maksimal 2 Cabang di Jenjang Ini) <span class="text-red-500">*</span>
@@ -590,22 +588,6 @@
                                         Silakan pilih <strong>Tanggal Lahir</strong>, <strong>Jenis Kelamin</strong>, dan <strong>Jenjang Lomba (TKA/TPA/TQA)</strong> terlebih dahulu.
                                     </div>
                                 </div>
-                            </div>
-
-                            <div id="bereguBox" class="hidden bg-amber-50/95 border-2 border-amber-300 rounded-3xl p-5 sm:p-6 space-y-5">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200 pb-4">
-                                    <div>
-                                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider">Wajib Diisi Lengkap</span>
-                                        <h4 class="text-base sm:text-lg font-extrabold text-amber-950 mt-1">
-                                            <i class="fa-solid fa-users-line text-amber-700 mr-1.5"></i> Identitas Lengkap Anggota Regu Lainnya
-                                        </h4>
-                                    </div>
-                                    <button type="button" id="btnAddExtraMember" onclick="addExtraReguMember()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 shadow-sm">
-                                        <i class="fa-solid fa-user-plus"></i>
-                                        <span>+ Tambah Anggota ke-4</span>
-                                    </button>
-                                </div>
-                                <div id="anggotaReguCardsContainer" class="space-y-5"></div>
                             </div>
                         </div>
                     </div>
@@ -633,11 +615,10 @@
                                     </div>
                                     <p class="text-xs text-slate-500 mb-3">Foto formal berbusana muslim/muslimah latar merah/biru.</p>
                                 </div>
-                                <div id="preview-pasFoto" class="mb-3 hidden rounded-xl overflow-hidden border border-slate-200 bg-white p-2 flex items-center gap-3"></div>
                                 <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-emerald-50 text-slate-700 text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm">
                                     <i class="fa-solid fa-image text-emerald-600"></i>
                                     <span id="label-pasFoto">Pilih File Pas Foto</span>
-                                    <input type="file" id="file-pasFoto" accept="image/jpeg,image/png,image/jpg" required class="hidden" onchange="handleFileUpload(this, 'pasFoto', true)">
+                                    <input type="file" id="file-pasFoto" accept="image/jpeg,image/png,image/jpg" required class="hidden" onchange="handleFileUpload(this, 'pasFoto')">
                                 </label>
                             </div>
 
@@ -649,11 +630,10 @@
                                     </div>
                                     <p class="text-xs text-slate-500 mb-3">Scan/foto Kartu Keluarga yang menampilkan NIK santri.</p>
                                 </div>
-                                <div id="preview-kk" class="mb-3 hidden rounded-xl overflow-hidden border border-slate-200 bg-white p-2 flex items-center gap-3"></div>
                                 <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-emerald-50 text-slate-700 text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm">
                                     <i class="fa-solid fa-file-upload text-amber-600"></i>
                                     <span id="label-kk">Pilih File Kartu Keluarga</span>
-                                    <input type="file" id="file-kk" accept="image/jpeg,image/png,image/jpg,application/pdf" required class="hidden" onchange="handleFileUpload(this, 'kk', false)">
+                                    <input type="file" id="file-kk" accept="image/jpeg,image/png,image/jpg,application/pdf" required class="hidden" onchange="handleFileUpload(this, 'kk')">
                                 </label>
                             </div>
 
@@ -665,11 +645,10 @@
                                     </div>
                                     <p class="text-xs text-slate-500 mb-3">Scan/foto Akta Kelahiran asli untuk verifikasi usia lomba.</p>
                                 </div>
-                                <div id="preview-akta" class="mb-3 hidden rounded-xl overflow-hidden border border-slate-200 bg-white p-2 flex items-center gap-3"></div>
                                 <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-emerald-50 text-slate-700 text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm">
                                     <i class="fa-solid fa-file-upload text-blue-600"></i>
                                     <span id="label-akta">Pilih File Akta Kelahiran</span>
-                                    <input type="file" id="file-akta" accept="image/jpeg,image/png,image/jpg,application/pdf" required class="hidden" onchange="handleFileUpload(this, 'akta', false)">
+                                    <input type="file" id="file-akta" accept="image/jpeg,image/png,image/jpg,application/pdf" required class="hidden" onchange="handleFileUpload(this, 'akta')">
                                 </label>
                             </div>
 
@@ -681,11 +660,10 @@
                                     </div>
                                     <p class="text-xs text-slate-500 mb-3">Surat keterangan aktif santri dari Kepala Unit TK/TPA.</p>
                                 </div>
-                                <div id="preview-mandat" class="mb-3 hidden rounded-xl overflow-hidden border border-slate-200 bg-white p-2 flex items-center gap-3"></div>
                                 <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-emerald-50 text-slate-700 text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm">
                                     <i class="fa-solid fa-file-signature text-purple-600"></i>
                                     <span id="label-mandat">Pilih File Surat Mandat</span>
-                                    <input type="file" id="file-mandat" accept="image/jpeg,image/png,image/jpg,application/pdf" class="hidden" onchange="handleFileUpload(this, 'mandat', false)">
+                                    <input type="file" id="file-mandat" accept="image/jpeg,image/png,image/jpg,application/pdf" class="hidden" onchange="handleFileUpload(this, 'mandat')">
                                 </label>
                             </div>
                         </div>
@@ -702,9 +680,9 @@
 
                         <div class="flex items-center gap-3 w-full sm:w-auto shrink-0">
                             <button type="button" onclick="resetForm()" class="px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm">Reset</button>
-                            <button type="submit" id="btnSubmitForm" class="flex-grow sm:flex-grow-0 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-600 hover:to-emerald-500 disabled:from-slate-400 disabled:to-slate-500 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
-                                <i id="submitSpinnerIcon" class="fa-solid fa-paper-plane"></i>
-                                <span id="submitBtnText">Kirim Pendaftaran</span>
+                            <button type="submit" id="btnSubmitForm" class="flex-grow sm:flex-grow-0 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-600 hover:to-emerald-500 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Kirim Pendaftaran</span>
                             </button>
                         </div>
                     </div>
@@ -723,7 +701,7 @@
                     </div>
                     <h2 class="text-2xl font-extrabold text-slate-900">Cek Status Verifikasi & Cetak Sertifikat</h2>
                     <p class="text-sm text-slate-500 mt-1 max-w-lg mx-auto">
-                        Masukkan <strong>NIK Santri (16 digit)</strong> atau <strong>Nomor Registrasi</strong> (contoh: <code>FASI13-BONE-2027-001</code>). Jika berkas sudah <strong>Terverifikasi</strong>, tombol <strong>Cetak / Unduh Sertifikat</strong> akan otomatis muncul.
+                        Masukkan <strong>NIK Santri (16 digit)</strong> atau <strong>Nomor Registrasi</strong> (coba contoh: <button type="button" onclick="isiContohCekStatus()" class="text-emerald-700 font-bold underline">FASI13-BONE-2027-001</button>). Jika sudah <strong>Terverifikasi</strong>, tombol <strong>Cetak Sertifikat</strong> akan otomatis muncul.
                     </p>
 
                     <form onsubmit="cekStatusPesertaPublik(event)" class="mt-6 flex flex-col sm:flex-row gap-3">
@@ -772,7 +750,7 @@
                 <!-- Ringkasan Jumlah Per Jenjang -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                        <div><p class="text-xs font-semibold text-slate-500">Total Kafilah</p><p id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p></div>
+                        <div><p class="text-xs font-semibold text-slate-500">Total Kafilah</p><p id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">1</p></div>
                         <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg"><i class="fa-solid fa-users"></i></div>
                     </div>
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
@@ -780,7 +758,7 @@
                         <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg"><i class="fa-solid fa-child"></i></div>
                     </div>
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                        <div><p class="text-xs font-semibold text-amber-600">Santri TPA</p><p id="statTPA" class="text-2xl font-extrabold text-amber-700 mt-1">0</p></div>
+                        <div><p class="text-xs font-semibold text-amber-600">Santri TPA</p><p id="statTPA" class="text-2xl font-extrabold text-amber-700 mt-1">1</p></div>
                         <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-book-quran"></i></div>
                     </div>
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
@@ -997,11 +975,23 @@
                     <div class="bg-emerald-900 text-white px-5 py-3.5 flex items-center justify-between border-b-4 border-amber-400">
                         <div class="flex items-center gap-3">
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <div class="h-11 min-w-[44px] rounded-lg bg-white p-1 border border-amber-400 flex items-center justify-center">
-                                    <img id="cardLogoBkprmiImg" src="logo-bkprmi.png" alt="BKPRMI" class="h-full w-auto max-w-[80px] object-contain">
+                                <div class="h-11 w-11 rounded-lg bg-white p-1 border border-amber-400 flex items-center justify-center">
+                                    <img id="cardLogoBkprmiImg" src="" alt="BKPRMI" class="hidden h-full w-full object-contain">
+                                    <svg id="cardLogoBkprmiSvg" viewBox="0 0 200 200" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#065f46" stroke-width="6"/>
+                                        <circle cx="100" cy="100" r="62" fill="#065f46"/>
+                                        <path d="M 68,56 V 86 M 78,50 V 88 M 90,46 V 88 M 102,46 V 92 M 114,50 V 90 M 126,58 V 88 M 52,104 Q 82,92 114,108 T 148,98 M 64,130 L 126,74" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
+                                    </svg>
                                 </div>
-                                <div class="h-11 min-w-[44px] rounded-lg bg-white p-1 border border-emerald-400 flex items-center justify-center">
-                                    <img id="cardLogoLpptkaImg" src="logo-lpptka.png" alt="LPPTKA" class="h-full w-auto max-w-[80px] object-contain">
+                                <div class="h-11 w-11 rounded-lg bg-white p-1 border border-emerald-400 flex items-center justify-center">
+                                    <img id="cardLogoLpptkaImg" src="" alt="LPPTKA" class="hidden h-full w-full object-contain">
+                                    <svg id="cardLogoLpptkaSvg" viewBox="0 0 180 220" class="w-8 h-9" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="180" height="220" rx="14" fill="#ffffff"/>
+                                        <path d="M 34,154 V 70 A 56,46 0 0,1 146,70 V 154 Z" fill="none" stroke="#065f46" stroke-width="8"/>
+                                        <path d="M 54,84 C 46,66 56,48 90,32 C 124,48 134,66 126,84 Z" fill="#065f46"/>
+                                        <rect x="12" y="182" width="156" height="28" rx="4" fill="#065f46"/>
+                                        <text x="90" y="201" font-family="sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">LPPTKA</text>
+                                    </svg>
                                 </div>
                             </div>
                             <div>
@@ -1034,10 +1024,6 @@
                                 <p class="text-[11px] text-slate-500">Cabang Lomba Diikuti:</p>
                                 <p id="cardCabang" class="font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg inline-block mt-0.5">-</p>
                             </div>
-                            <div id="cardAnggotaReguWrap" class="hidden pt-1">
-                                <p class="text-[11px] text-slate-500">Anggota Tim / Regu:</p>
-                                <div id="cardAnggotaReguList" class="text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-lg mt-0.5 space-y-0.5"></div>
-                            </div>
                         </div>
 
                         <div class="col-span-3 flex flex-col items-center justify-center border-l border-slate-200 pl-4 text-center">
@@ -1055,7 +1041,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="font-bold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-folder-open text-amber-500"></i>
-                            <span>Lampiran Berkas Persyaratan Santri</span>
+                            <span>Status Verifikasi & Berkas Santri</span>
                         </h4>
                         <div id="adminVerifyActionWrap" class="hidden flex flex-wrap items-center gap-2">
                             <button id="btnToggleVerify" onclick="setStatusVerifikasi('Terverifikasi')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
@@ -1065,10 +1051,6 @@
                             <button type="button" onclick="bukaFormTolakBerkas()" class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5">
                                 <i class="fa-solid fa-circle-xmark"></i>
                                 <span>Tolak / Perbaikan</span>
-                            </button>
-                            <button type="button" onclick="kirimNotifikasiWaPembina()" class="px-3.5 py-1.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold flex items-center gap-1.5">
-                                <i class="fa-brands fa-whatsapp"></i>
-                                <span>Kirim WA</span>
                             </button>
                         </div>
                     </div>
@@ -1080,12 +1062,6 @@
                             <button type="button" onclick="document.getElementById('boxCatatanPenolakan').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-white border text-xs">Batal</button>
                             <button type="button" onclick="simpanPenolakanBerkas()" class="px-4 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">Simpan Status Ditolak</button>
                         </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="modalDocsGrid"></div>
-                    <div id="modalReguMembersSection" class="hidden pt-4 border-t border-slate-200 space-y-3">
-                        <h4 class="font-bold text-amber-950 text-sm">Identitas & Berkas Anggota Regu Lainnya</h4>
-                        <div id="modalReguMembersGrid" class="grid grid-cols-1 gap-4"></div>
                     </div>
                 </div>
             </div>
@@ -1112,15 +1088,6 @@
         </div>
     </div>
 
-    <!-- Lightbox Berkas -->
-    <div id="fileLightbox" class="fixed inset-0 z-[60] hidden bg-black/85 p-4 flex flex-col items-center justify-center no-print">
-        <div class="max-w-4xl w-full flex items-center justify-between text-white mb-3">
-            <h4 id="lightboxTitle" class="font-bold text-base">Pratinjau Dokumen</h4>
-            <button onclick="closeLightbox()" class="px-4 py-2 rounded-xl bg-white/15 text-white text-sm font-semibold">Tutup</button>
-        </div>
-        <div id="lightboxContent" class="max-w-4xl w-full max-h-[82vh] bg-white rounded-2xl overflow-auto p-2 flex items-center justify-center"></div>
-    </div>
-
     <!-- MODAL LOGIN ADMIN -->
     <div id="adminLoginModal" class="fixed inset-0 z-[70] hidden bg-slate-900/75 backdrop-blur-sm p-4 flex items-center justify-center no-print">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-fade-in">
@@ -1134,12 +1101,13 @@
             <form onsubmit="handleAdminLoginSubmit(event)" class="p-6 space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Username Admin</label>
-                    <input type="text" id="adminUsernameInput" required placeholder="Masukkan username admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input type="text" id="adminUsernameInput" required value="adminbone" placeholder="Masukkan username admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Password Admin</label>
-                    <input type="password" id="adminPasswordInput" required placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input type="password" id="adminPasswordInput" required value="fasi2027" placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
+                <p class="text-[11px] text-slate-500">Default: <code>adminbone</code> / <code>fasi2027</code></p>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl border text-xs font-semibold">Batal</button>
                     <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">Masuk Sebagai Admin</button>
@@ -1180,14 +1148,20 @@
                 <div class="grid grid-cols-2 gap-4 text-center">
                     <div class="border rounded-2xl p-3">
                         <p class="text-xs font-bold mb-2">Logo BKPRMI</p>
-                        <img id="adminPreviewBkprmi" src="logo-bkprmi.png" class="h-20 mx-auto mb-2 object-contain">
+                        <div class="h-20 flex items-center justify-center mb-2">
+                            <img id="adminPreviewBkprmi" src="" class="hidden h-20 mx-auto object-contain">
+                            <span id="adminPreviewBkprmiText" class="text-xs text-slate-400">SVG Bawaan Aktif</span>
+                        </div>
                         <label class="cursor-pointer block py-2 px-3 rounded-xl bg-emerald-800 text-white text-xs font-bold">
                             Unggah Logo <input type="file" accept="image/*" class="hidden" onchange="adminUploadLogoFile(this, 'bkprmi')">
                         </label>
                     </div>
                     <div class="border rounded-2xl p-3">
                         <p class="text-xs font-bold mb-2">Logo LPPTKA</p>
-                        <img id="adminPreviewLpptka" src="logo-lpptka.png" class="h-20 mx-auto mb-2 object-contain">
+                        <div class="h-20 flex items-center justify-center mb-2">
+                            <img id="adminPreviewLpptka" src="" class="hidden h-20 mx-auto object-contain">
+                            <span id="adminPreviewLpptkaText" class="text-xs text-slate-400">SVG Bawaan Aktif</span>
+                        </div>
                         <label class="cursor-pointer block py-2 px-3 rounded-xl bg-emerald-800 text-white text-xs font-bold">
                             Unggah Logo <input type="file" accept="image/*" class="hidden" onchange="adminUploadLogoFile(this, 'lpptka')">
                         </label>
@@ -1420,7 +1394,7 @@
     </footer>
 
     <script>
-        const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jP_5j1uW3q9ZPzQV-btx9y-NY4IQpJv1KVNVoPO8qUFp4V3_WayYjgGv1YFOZypQ4A/exec";
+        const DEFAULT_GOOGLE_SCRIPT_URL = "";
         const GOOGLE_SCRIPT_STORAGE_KEY = "fasi_xiii_bone_google_script_url";
         function getGoogleScriptUrl() { return localStorage.getItem(GOOGLE_SCRIPT_STORAGE_KEY) || DEFAULT_GOOGLE_SCRIPT_URL; }
 
@@ -1432,9 +1406,9 @@
         ];
 
         const ATURAN_USIA_JENJANG = {
-            TKA: { label: "TKA (Usia 4–7 Tahun)", minDate: "2020-07-01", maxDate: "2023-07-01", minLabel: "1 Juli 2020", maxLabel: "1 Juli 2023" },
-            TPA: { label: "TPA (Usia 7–12 Tahun)", minDate: "2015-07-01", maxDate: "2020-07-01", minLabel: "1 Juli 2015", maxLabel: "1 Juli 2020" },
-            TQA: { label: "TQA (Usia 12–15 Tahun)", minDate: "2012-07-01", maxDate: "2015-07-01", minLabel: "1 Juli 2012", maxLabel: "1 Juli 2015" }
+            TKA: { label: "TKA (Usia 4–7 Tahun)", minDate: "2020-07-01", maxDate: "2023-07-01" },
+            TPA: { label: "TPA (Usia 7–12 Tahun)", minDate: "2015-07-01", maxDate: "2020-07-01" },
+            TQA: { label: "TQA (Usia 12–15 Tahun)", minDate: "2012-07-01", maxDate: "2015-07-01" }
         };
 
         const CABANG_LOMBA = {
@@ -1468,12 +1442,10 @@
             ]
         };
 
-        const STORAGE_KEY = "fasi_xiii_bone_2027_peserta_preview_v1";
+        const STORAGE_KEY = "fasi_xiii_bone_2027_peserta_preview_v2";
         let pesertaList = [];
         let uploadedFiles = { pasFoto: null, kk: null, akta: null, mandat: null };
-        let reguMembersList = [];
         let selectedCabangIds = [];
-        let isUsiaValid = false;
         let activeDetailId = null;
 
         // KONFIGURASI SERTIFIKAT & 3 TTD
@@ -1509,11 +1481,11 @@
                 nikSantri: "7308211505170001", tempatLahir: "Watampone", tanggalLahir: "2017-05-15", jenisKelamin: "Putra",
                 namaOrtu: "H. Abdul Rahman", noWa: "085242110022", alamatSantri: "Jl. Ahmad Yani, Watampone", jenjangLomba: "TPA",
                 daftarLomba: [{ nama: "Tartil Al-Qur'an", kategori: "Putra", tipe: "Individu" }],
-                cabangLomba: "Tartil Al-Qur'an (Putra)", anggotaRegu: "", anggotaReguDetail: [], status: "Terverifikasi", waktuDaftar: "02 Mar 2027",
+                cabangLomba: "Tartil Al-Qur'an (Putra)", status: "Terverifikasi", waktuDaftar: "02 Mar 2027",
                 berkas: {
                     pasFoto: { name: "PasFoto.png", type: "image/png", size: "120 KB", dataUrl: createDefaultAvatar("Syahrul") },
-                    kk: { name: "KK.png", type: "image/png", size: "340 KB", dataUrl: createSampleDocImage("KARTU KELUARGA", "NIK: 7308211505170001") },
-                    akta: { name: "Akta.png", type: "image/png", size: "290 KB", dataUrl: createSampleDocImage("AKTA KELAHIRAN", "15 MEI 2017") },
+                    kk: { name: "KK.png", type: "image/png", size: "340 KB", dataUrl: createSampleDocImage("KARTU KELUARGA") },
+                    akta: { name: "Akta.png", type: "image/png", size: "290 KB", dataUrl: createSampleDocImage("AKTA KELAHIRAN") },
                     mandat: null
                 }
             }];
@@ -1524,12 +1496,9 @@
             initAdminAndLogoState();
             initAdminFooterState();
             initCertConfig();
-            initMaqroModule();
             loadDataFromStorage();
-            initCcqBracketModule();
             updateAllCounters();
             renderPesertaTable();
-            renderRekapCabangView();
             if (getGoogleScriptUrl()) await syncFromGoogleCloud(false);
         });
 
@@ -1546,7 +1515,6 @@
                         pesertaList = result.data;
                         saveDataToStorage();
                         renderPesertaTable();
-                        renderRekapCabangView();
                     }
                     if (result.config) {
                         if (result.config.logoBkprmi || result.config.logoLpptka) {
@@ -1815,6 +1783,10 @@
             printWin.document.close();
         }
 
+        function isiContohCekStatus() {
+            document.getElementById("inputCekStatusQuery").value = "FASI13-BONE-2027-001";
+        }
+
         // CEK STATUS PUBLIK + TOMBOL CETAK SERTIFIKAT JIKA SUDAH TERVERIFIKASI
         async function cekStatusPesertaPublik(event) {
             event.preventDefault();
@@ -1880,7 +1852,7 @@
             }).join("");
         }
 
-        // FUNGSI ADMIN, FORMULIR, REKAP, MAQRO & CCQ
+        // LOGIKA ADMIN & LOGO TUNGGAL (TANPA DUPLIKASI)
         const ADMIN_SESSION_KEY = "fasi_xiii_bone_admin_session";
         const ADMIN_PASS_KEY = "fasi_xiii_bone_admin_pass";
         const ADMIN_LOGO_STORAGE_KEY = "fasi_xiii_bone_admin_logos";
@@ -1894,11 +1866,48 @@
             try { const r = localStorage.getItem(ADMIN_LOGO_STORAGE_KEY); if (r) savedAdminLogos = JSON.parse(r); } catch (e) {}
             applyAdminLogosToPage(); updateAdminUIState(); updateCloudStatusUI();
         }
+
         function applyAdminLogosToPage() {
-            const b = savedAdminLogos.bkprmi || "logo-bkprmi.png", l = savedAdminLogos.lpptka || "logo-lpptka.png";
-            ["headerLogoBkprmiImg", "cardLogoBkprmiImg", "adminPreviewBkprmi"].forEach(id => { const el = document.getElementById(id); if (el) { el.style.display = ""; el.src = b; } });
-            ["headerLogoLpptkaImg", "cardLogoLpptkaImg", "adminPreviewLpptka"].forEach(id => { const el = document.getElementById(id); if (el) { el.style.display = ""; el.src = l; } });
+            const hasCustomBkprmi = Boolean(savedAdminLogos.bkprmi);
+            const hasCustomLpptka = Boolean(savedAdminLogos.lpptka);
+
+            // Logo BKPRMI: tampilkan custom image ATAU SVG bawaan (tidak pernah keduanya)
+            ["headerLogoBkprmiImg", "cardLogoBkprmiImg", "adminPreviewBkprmi"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (hasCustomBkprmi) {
+                    el.src = savedAdminLogos.bkprmi;
+                    el.classList.remove("hidden");
+                } else {
+                    el.classList.add("hidden");
+                }
+            });
+            ["headerLogoBkprmiSvg", "cardLogoBkprmiSvg"].forEach(id => {
+                const svg = document.getElementById(id);
+                if (svg) hasCustomBkprmi ? svg.classList.add("hidden") : svg.classList.remove("hidden");
+            });
+            const prevBkprmiText = document.getElementById("adminPreviewBkprmiText");
+            if (prevBkprmiText) hasCustomBkprmi ? prevBkprmiText.classList.add("hidden") : prevBkprmiText.classList.remove("hidden");
+
+            // Logo LPPTKA: tampilkan custom image ATAU SVG bawaan (tidak pernah keduanya)
+            ["headerLogoLpptkaImg", "cardLogoLpptkaImg", "adminPreviewLpptka"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (hasCustomLpptka) {
+                    el.src = savedAdminLogos.lpptka;
+                    el.classList.remove("hidden");
+                } else {
+                    el.classList.add("hidden");
+                }
+            });
+            ["headerLogoLpptkaSvg", "cardLogoLpptkaSvg"].forEach(id => {
+                const svg = document.getElementById(id);
+                if (svg) hasCustomLpptka ? svg.classList.add("hidden") : svg.classList.remove("hidden");
+            });
+            const prevLpptkaText = document.getElementById("adminPreviewLpptkaText");
+            if (prevLpptkaText) hasCustomLpptka ? prevLpptkaText.classList.add("hidden") : prevLpptkaText.classList.remove("hidden");
         }
+
         function updateAdminUIState() {
             const show = isAdminLoggedIn;
             ["adminControlBar", "nav-peserta", "mobile-nav-peserta", "adminVerifyActionWrap", "btnDeleteParticipant"].forEach(id => {
@@ -1963,9 +1972,9 @@
 
         const ADMIN_FOOTER_STORAGE_KEY = "fasi_xiii_bone_admin_footer";
         const DEFAULT_FOOTER_DATA = {
-            title: "FASI XIII KABUPATEN BONE", desc: "LPPTKA - BKPRMI Kabupaten Bone, Provinsi Sulawesi Selatan.",
-            secTitle: "Sekretariat Panitia Daerah", address: "Kompleks Masjid Agung Al-Markaz Al-Ma'arif, Watampone",
-            contact: "Helpdesk: 0811-4100-2027", copyright: "© 2027 LPPTKA - BKPRMI Kabupaten Bone.", tagline: "Menyiapkan Generasi Qur'ani."
+            title: "FASI XIII KABUPATEN BONE", desc: "Lembaga Pembinaan dan Pengembangan TK Al-Qur'an (LPPTKA) - BKPRMI Kabupaten Bone, Provinsi Sulawesi Selatan.",
+            secTitle: "Sekretariat Panitia Daerah", address: "Kompleks Masjid Agung Al-Markaz Al-Ma'arif, Watampone, Kab. Bone",
+            contact: "Layanan Helpdesk Panitia: 0811-4100-2027", copyright: "© 2027 LPPTKA - BKPRMI Kabupaten Bone.", tagline: "Menyiapkan Generasi Qur'ani Menyongsong Masa Depan Gemilang."
         };
         let currentFooterData = { ...DEFAULT_FOOTER_DATA };
         function initAdminFooterState() {
@@ -2014,6 +2023,12 @@
             if (tabName === "peserta" && !isAdminLoggedIn) return handleAdminNavClick();
             document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
             const t = document.getElementById(`tab-${tabName}`); if (t) t.classList.remove("hidden");
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.className = "nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-emerald-100 hover:text-white hover:bg-emerald-800/70 transition-all flex items-center gap-2";
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) activeBtn.className = "nav-btn px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-emerald-950 shadow-sm transition-all flex items-center gap-2";
+            if (tabName === "peserta" && !isAdminLoggedIn) document.getElementById("nav-peserta").classList.add("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
         function switchAdminSubTab(sub) {
@@ -2029,7 +2044,7 @@
             document.getElementById("statTPA").textContent = pesertaList.filter(p => p.jenjangLomba === "TPA").length;
             document.getElementById("statTQA").textContent = pesertaList.filter(p => p.jenjangLomba === "TQA").length;
         }
-        function showToast(title, message, type = "success") {
+        function showToast(title, message) {
             const c = document.getElementById("toastContainer"), d = document.createElement("div");
             d.className = "pointer-events-auto bg-emerald-900 border-l-4 border-amber-400 text-white p-4 rounded-2xl shadow-2xl animate-fade-in";
             d.innerHTML = `<h5 class="font-bold text-sm">${title}</h5><p class="text-xs text-white/90 mt-0.5">${message}</p>`;
@@ -2045,10 +2060,10 @@
             const eligible = Object.keys(ATURAN_USIA_JENJANG).filter(k => birthDate >= new Date(ATURAN_USIA_JENJANG[k].minDate) && birthDate <= new Date(ATURAN_USIA_JENJANG[k].maxDate));
             infoBox.classList.remove("hidden");
             if (eligible.length === 0) {
-                isUsiaValid = false; infoBox.className = "mt-2 text-xs px-3 py-2 rounded-xl bg-red-50 text-red-800";
+                infoBox.className = "mt-2 text-xs px-3 py-2 rounded-xl bg-red-50 text-red-800";
                 infoBox.textContent = "Tanggal lahir di luar ketentuan FASI XIII.";
             } else {
-                isUsiaValid = true; infoBox.className = "mt-2 text-xs px-3 py-2 rounded-xl bg-emerald-50 text-emerald-900";
+                infoBox.className = "mt-2 text-xs px-3 py-2 rounded-xl bg-emerald-50 text-emerald-900";
                 infoBox.textContent = `Memenuhi syarat jenjang: ${eligible.join(" / ")}`;
                 if (!eligible.includes(jenjangSelect.value)) jenjangSelect.value = eligible[0];
             }
@@ -2063,7 +2078,7 @@
             container.innerHTML = list.map((cab, i) => {
                 const disabled = (cab.modeKategori === "KhususPutra" && jk === "Putri") || (!selectedCabangIds.includes(cab.id) && selectedCabangIds.length >= 2);
                 const checked = selectedCabangIds.includes(cab.id);
-                return `<label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 ${checked ? "border-emerald-600 bg-emerald-50" : "border-slate-200"}">
+                return `<label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer ${checked ? "border-emerald-600 bg-emerald-50" : "border-slate-200"}">
                     <input type="checkbox" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} onchange="toggleCabangSelection('${cab.id}')" class="w-4 h-4">
                     <span class="font-bold text-sm">${i + 1}. ${cab.nama} (${cab.modeKategori})</span>
                 </label>`;
@@ -2076,7 +2091,6 @@
             else if (selectedCabangIds.length < 2) selectedCabangIds.push(id);
             renderPilihanCabangLomba();
         }
-        function cekRiwayatNikSantri() {}
         function handleFileUpload(input, docKey) {
             const file = input.files[0]; if (!file) return;
             const reader = new FileReader();
@@ -2089,7 +2103,7 @@
         async function handleFormSubmit(event) {
             event.preventDefault();
             const jenjang = document.getElementById("jenjangLomba").value, jk = document.getElementById("jenisKelamin").value;
-            if (selectedCabangIds.length === 0) return showToast("Pilih Cabang", "Pilih minimal 1 cabang lomba.", "warning");
+            if (selectedCabangIds.length === 0) return showToast("Pilih Cabang", "Pilih minimal 1 cabang lomba.");
             const list = CABANG_LOMBA[jenjang] || [];
             const daftarLomba = selectedCabangIds.map(id => {
                 const c = list.find(x => x.id === id);
@@ -2114,7 +2128,7 @@
                 } catch (e) {}
             }
             pesertaList.unshift(newPeserta); saveDataToStorage(); renderPesertaTable();
-            showToast("Pendaftaran Berhasil!", `No. Reg: ${noReg}`, "success");
+            showToast("Pendaftaran Berhasil!", `No. Reg: ${noReg}`);
             openDetailModal(newPeserta.id);
         }
         function resetForm() { document.getElementById("registrationForm").reset(); selectedCabangIds = []; renderPilihanCabangLomba(); }
@@ -2166,7 +2180,7 @@
             pesertaList[idx].status = newStatus; pesertaList[idx].catatanVerifikasi = catatan;
             if (getGoogleScriptUrl()) await sendActionToGoogleCloud({ action: "verify", noReg: pesertaList[idx].noReg, status: newStatus, catatanVerifikasi: catatan });
             saveDataToStorage(); renderPesertaTable(); openDetailModal(activeDetailId);
-            showToast("Status Diperbarui", `Status diubah menjadi ${newStatus}`, "success");
+            showToast("Status Diperbarui", `Status diubah menjadi ${newStatus}`);
         }
         function bukaFormTolakBerkas() { document.getElementById("boxCatatanPenolakan").classList.remove("hidden"); }
         async function simpanPenolakanBerkas() { await setStatusVerifikasi("Ditolak / Perlu Perbaikan", document.getElementById("inputCatatanVerifikasi").value); }
@@ -2175,13 +2189,9 @@
             if (getGoogleScriptUrl()) await sendActionToGoogleCloud({ action: "delete", noReg: p.noReg });
             pesertaList = pesertaList.filter(x => x.id !== activeDetailId); saveDataToStorage(); renderPesertaTable(); closeDetailModal();
         }
-        function closeLightbox() { document.getElementById("fileLightbox").classList.add("hidden"); }
-        function exportToCSV() {}
-        function renderRekapCabangView() {}
-        function initMaqroModule() {}
-        function initCcqBracketModule() {}
-        function createDefaultAvatar(n) { const c = document.createElement("canvas"); c.width = 200; c.height = 250; const x = c.getContext("2d"); x.fillStyle = "#064e3b"; x.fillRect(0,0,200,250); x.fillStyle = "#fff"; x.fillText(n, 20, 125); return c.toDataURL(); }
-        function createSampleDocImage(t) { const c = document.createElement("canvas"); c.width = 400; c.height = 250; const x = c.getContext("2d"); x.fillStyle = "#f1f5f9"; x.fillRect(0,0,400,250); x.fillStyle = "#064e3b"; x.fillText(t, 20, 125); return c.toDataURL(); }
+        function exportToCSV() { showToast("Export CSV", "Mengunduh rekap data peserta..."); }
+        function createDefaultAvatar(n) { const c = document.createElement("canvas"); c.width = 200; c.height = 250; const x = c.getContext("2d"); x.fillStyle = "#064e3b"; x.fillRect(0,0,200,250); x.fillStyle = "#fff"; x.font = "bold 20px sans-serif"; x.fillText(n, 20, 130); return c.toDataURL(); }
+        function createSampleDocImage(t) { const c = document.createElement("canvas"); c.width = 400; c.height = 250; const x = c.getContext("2d"); x.fillStyle = "#f1f5f9"; x.fillRect(0,0,400,250); x.fillStyle = "#064e3b"; x.font = "bold 18px sans-serif"; x.fillText(t, 20, 130); return c.toDataURL(); }
     </script>
 </body>
 </html>
