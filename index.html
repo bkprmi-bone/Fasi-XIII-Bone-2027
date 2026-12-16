@@ -2120,13 +2120,13 @@
     <!-- MODAL PENGATURAN E-SERTIFIKAT (KHUSUS ADMIN)              -->
     <!-- ========================================================= -->
     <div id="adminCertModal" class="fixed inset-0 z-[80] hidden bg-slate-900/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto no-print">
-        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-fade-in my-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden animate-fade-in my-auto">
             <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-amber-400">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-certificate text-amber-400 text-xl"></i>
                     <div>
                         <h3 class="font-bold text-base sm:text-lg">Pengaturan Template & Penandatangan E-Sertifikat</h3>
-                        <p class="text-xs text-emerald-200">Kustomisasi pejabat penandatangan, tanggal terbit, dan latar piagam</p>
+                        <p class="text-xs text-emerald-200">Kustomisasi 3 pejabat penandatangan, gambar tanda tangan (TTD), tanggal terbit, dan latar piagam</p>
                     </div>
                 </div>
                 <button onclick="closeAdminCertModal()" class="w-9 h-9 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white flex items-center justify-center">
@@ -2134,7 +2134,7 @@
                 </button>
             </div>
 
-            <form onsubmit="saveAdminCertSettings(event)" class="p-6 space-y-4">
+            <form onsubmit="saveAdminCertSettings(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Seri / Awalan Piagam</label>
@@ -2148,26 +2148,108 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
-                    <div class="space-y-2">
-                        <p class="text-xs font-extrabold text-emerald-900">Penandatangan 1 (Kiri)</p>
-                        <input type="text" id="certJabatan1" required placeholder="Ketua Umum DPD BKPRMI Kab. Bone"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none">
-                        <input type="text" id="certNama1" required placeholder="Nama Lengkap & Gelar"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none">
+                <!-- 3 KOLOM PENANDATANGAN BESERTA UNGGAH GAMBAR TTD -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+                    <!-- Penandatangan 1 (Kiri) -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <p class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-md bg-emerald-800 text-amber-300 text-[10px] flex items-center justify-center">1</span>
+                                <span>Penandatangan 1 (Kiri)</span>
+                            </p>
+                            <input type="text" id="certJabatan1" required placeholder="Jabatan Pejabat 1"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="certNama1" required placeholder="Nama Lengkap & Gelar"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200/80 space-y-2">
+                            <label class="block text-[11px] font-bold text-slate-600">Gambar Tanda Tangan (PNG/JPG):</label>
+                            <div id="certTtdPreview1" class="h-16 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center p-1.5 overflow-hidden">
+                                <span class="text-[11px] text-slate-400 italic">Belum ada gambar TTD</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <label class="flex-grow cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[11px] font-bold text-center flex items-center justify-center gap-1 transition-all">
+                                    <i class="fa-solid fa-signature text-amber-300"></i>
+                                    <span>Unggah TTD 1</span>
+                                    <input type="file" id="certTtdFile1" accept="image/png,image/jpeg,image/jpg" class="hidden" onchange="handleCertTtdUpload(this, 1)">
+                                </label>
+                                <button type="button" onclick="clearCertTtdUpload(1)" title="Hapus Gambar TTD 1"
+                                    class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-[11px] font-bold">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="space-y-2">
-                        <p class="text-xs font-extrabold text-emerald-900">Penandatangan 2 (Kanan)</p>
-                        <input type="text" id="certJabatan2" required placeholder="Direktur Daerah LPPTKA BKPRMI Bone"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none">
-                        <input type="text" id="certNama2" required placeholder="Nama Lengkap & Gelar"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none">
+
+                    <!-- Penandatangan 2 (Tengah) -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <p class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-md bg-emerald-800 text-amber-300 text-[10px] flex items-center justify-center">2</span>
+                                <span>Penandatangan 2 (Tengah)</span>
+                            </p>
+                            <input type="text" id="certJabatan2" required placeholder="Jabatan Pejabat 2"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="certNama2" required placeholder="Nama Lengkap & Gelar"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200/80 space-y-2">
+                            <label class="block text-[11px] font-bold text-slate-600">Gambar Tanda Tangan (PNG/JPG):</label>
+                            <div id="certTtdPreview2" class="h-16 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center p-1.5 overflow-hidden">
+                                <span class="text-[11px] text-slate-400 italic">Belum ada gambar TTD</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <label class="flex-grow cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[11px] font-bold text-center flex items-center justify-center gap-1 transition-all">
+                                    <i class="fa-solid fa-signature text-amber-300"></i>
+                                    <span>Unggah TTD 2</span>
+                                    <input type="file" id="certTtdFile2" accept="image/png,image/jpeg,image/jpg" class="hidden" onchange="handleCertTtdUpload(this, 2)">
+                                </label>
+                                <button type="button" onclick="clearCertTtdUpload(2)" title="Hapus Gambar TTD 2"
+                                    class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-[11px] font-bold">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Penandatangan 3 (Kanan) -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <p class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-md bg-emerald-800 text-amber-300 text-[10px] flex items-center justify-center">3</span>
+                                <span>Penandatangan 3 (Kanan)</span>
+                            </p>
+                            <input type="text" id="certJabatan3" required placeholder="Jabatan Pejabat 3"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="certNama3" required placeholder="Nama Lengkap & Gelar"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200/80 space-y-2">
+                            <label class="block text-[11px] font-bold text-slate-600">Gambar Tanda Tangan (PNG/JPG):</label>
+                            <div id="certTtdPreview3" class="h-16 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center p-1.5 overflow-hidden">
+                                <span class="text-[11px] text-slate-400 italic">Belum ada gambar TTD</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <label class="flex-grow cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[11px] font-bold text-center flex items-center justify-center gap-1 transition-all">
+                                    <i class="fa-solid fa-signature text-amber-300"></i>
+                                    <span>Unggah TTD 3</span>
+                                    <input type="file" id="certTtdFile3" accept="image/png,image/jpeg,image/jpg" class="hidden" onchange="handleCertTtdUpload(this, 3)">
+                                </label>
+                                <button type="button" onclick="clearCertTtdUpload(3)" title="Hapus Gambar TTD 3"
+                                    class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-[11px] font-bold">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="pt-2 border-t border-slate-100">
+                <div class="pt-3 border-t border-slate-100">
                     <label class="block text-xs font-bold text-slate-700 mb-1">Unggah Gambar Background Template Kosong (Opsional, A4 Landscape)</label>
-                    <p class="text-[11px] text-slate-500 mb-2">Jika dikosongkan, sistem menggunakan desain bingkai resmi emas & hijau emerald bawaan FASI XIII.</p>
+                    <p class="text-[11px] text-slate-500 mb-2">Jika dikosongkan, sistem menggunakan desain bingkai resmi emas & hijau emerald bawaan FASI XIII. Disarankan file PNG transparan untuk gambar TTD.</p>
                     <div class="flex items-center gap-3">
                         <label class="cursor-pointer px-4 py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 border border-slate-300 text-xs font-bold text-slate-700 flex items-center gap-2">
                             <i class="fa-solid fa-image text-emerald-700"></i>
@@ -5125,34 +5207,80 @@
         // MODUL E-SERTIFIKAT OTOMATIS (CANVAS HD A4)
         // ==========================================
         const CERT_SETTINGS_KEY = "fasi_xiii_bone_cert_settings";
-        const DEFAULT_CERT_SETTINGS = {
+        const DEFAULT_CERT_CONFIG = {
             nomorPrefix: "421/PAN-FASI-XIII/BKPRMI-BONE/III/2027",
             tempatTanggal: "Watampone, 28 Maret 2027",
             jabatan1: "Ketua Umum DPD BKPRMI Kab. Bone",
-            nama1: "Ustadz H. Muhammad Irfan, S.Ag., M.Pd.I",
-            jabatan2: "Direktur Daerah LPPTKA BKPRMI Bone",
-            nama2: "Ustadz Ahmad Fauzan, S.Pd.I",
+            nama1: "Hasbullah, S.Pd.I., M.Pd.I., Gr",
+            ttd1DataUrl: "",
+            jabatan2: "Sekretaris Umum DPD BKPRMI Kab. Bone",
+            nama2: "Muh. Yusuf, S.Ag.",
+            ttd2DataUrl: "",
+            jabatan3: "Direktur Daerah LPPTKA Kab. Bone",
+            nama3: "Syahrir, S.Pd.I",
+            ttd3DataUrl: "",
             customBgDataUrl: ""
         };
-        let certSettings = { ...DEFAULT_CERT_SETTINGS };
+        let currentCertConfig = { ...DEFAULT_CERT_CONFIG };
         let activeCertParticipant = null;
 
         function loadCertSettings() {
             try {
                 const raw = localStorage.getItem(CERT_SETTINGS_KEY);
-                if (raw) certSettings = { ...DEFAULT_CERT_SETTINGS, ...JSON.parse(raw) };
-            } catch (e) {}
+                if (raw) currentCertConfig = { ...DEFAULT_CERT_CONFIG, ...JSON.parse(raw) };
+            } catch (e) {
+                currentCertConfig = { ...DEFAULT_CERT_CONFIG };
+            }
+        }
+
+        function updateCertTtdPreviewUI(index) {
+            const previewEl = document.getElementById(`certTtdPreview${index}`);
+            if (!previewEl) return;
+            const dataUrl = currentCertConfig[`ttd${index}DataUrl`];
+            if (dataUrl) {
+                previewEl.innerHTML = `<img src="${dataUrl}" alt="TTD ${index}" class="max-h-full max-w-full object-contain">`;
+            } else {
+                previewEl.innerHTML = `<span class="text-[11px] text-slate-400 italic">Belum ada gambar TTD</span>`;
+            }
+        }
+
+        function handleCertTtdUpload(input, index) {
+            const file = input.files[0];
+            if (!file) return;
+            if (file.size > 1.5 * 1024 * 1024) {
+                showToast("File TTD Terlalu Besar", "Maksimal ukuran gambar tanda tangan adalah 1,5 MB.", "error");
+                input.value = "";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                currentCertConfig[`ttd${index}DataUrl`] = e.target.result;
+                updateCertTtdPreviewUI(index);
+                showToast(`TTD ${index} Dimuat`, `Gambar tanda tangan penandatangan ${index} siap disimpan.`, "success");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearCertTtdUpload(index) {
+            currentCertConfig[`ttd${index}DataUrl`] = "";
+            const fileInput = document.getElementById(`certTtdFile${index}`);
+            if (fileInput) fileInput.value = "";
+            updateCertTtdPreviewUI(index);
+            showToast(`TTD ${index} Dihapus`, `Gambar tanda tangan penandatangan ${index} telah dihapus.`, "info");
         }
 
         function openAdminCertModal() {
             if (!isAdminLoggedIn) { handleAdminNavClick(); return; }
             loadCertSettings();
-            document.getElementById("certNomorPrefix").value = certSettings.nomorPrefix;
-            document.getElementById("certTempatTanggal").value = certSettings.tempatTanggal;
-            document.getElementById("certJabatan1").value = certSettings.jabatan1;
-            document.getElementById("certNama1").value = certSettings.nama1;
-            document.getElementById("certJabatan2").value = certSettings.jabatan2;
-            document.getElementById("certNama2").value = certSettings.nama2;
+            document.getElementById("certNomorPrefix").value = currentCertConfig.nomorPrefix;
+            document.getElementById("certTempatTanggal").value = currentCertConfig.tempatTanggal;
+            document.getElementById("certJabatan1").value = currentCertConfig.jabatan1;
+            document.getElementById("certNama1").value = currentCertConfig.nama1;
+            document.getElementById("certJabatan2").value = currentCertConfig.jabatan2;
+            document.getElementById("certNama2").value = currentCertConfig.nama2;
+            document.getElementById("certJabatan3").value = currentCertConfig.jabatan3;
+            document.getElementById("certNama3").value = currentCertConfig.nama3;
+            [1, 2, 3].forEach(idx => updateCertTtdPreviewUI(idx));
             document.getElementById("adminCertModal").classList.remove("hidden");
         }
 
@@ -5169,28 +5297,34 @@
             }
             const reader = new FileReader();
             reader.onload = (e) => {
-                certSettings.customBgDataUrl = e.target.result;
+                currentCertConfig.customBgDataUrl = e.target.result;
                 showToast("Background Dimuat", "Gambar template sertifikat siap disimpan.", "success");
             };
             reader.readAsDataURL(file);
         }
 
         function clearCertBgUpload() {
-            certSettings.customBgDataUrl = "";
+            currentCertConfig.customBgDataUrl = "";
             showToast("Background Dihapus", "Sertifikat akan menggunakan desain bingkai resmi bawaan.", "info");
         }
 
         function saveAdminCertSettings(e) {
             e.preventDefault();
-            certSettings.nomorPrefix = document.getElementById("certNomorPrefix").value.trim();
-            certSettings.tempatTanggal = document.getElementById("certTempatTanggal").value.trim();
-            certSettings.jabatan1 = document.getElementById("certJabatan1").value.trim();
-            certSettings.nama1 = document.getElementById("certNama1").value.trim();
-            certSettings.jabatan2 = document.getElementById("certJabatan2").value.trim();
-            certSettings.nama2 = document.getElementById("certNama2").value.trim();
-            localStorage.setItem(CERT_SETTINGS_KEY, JSON.stringify(certSettings));
+            currentCertConfig.nomorPrefix = document.getElementById("certNomorPrefix").value.trim();
+            currentCertConfig.tempatTanggal = document.getElementById("certTempatTanggal").value.trim();
+            currentCertConfig.jabatan1 = document.getElementById("certJabatan1").value.trim();
+            currentCertConfig.nama1 = document.getElementById("certNama1").value.trim();
+            currentCertConfig.jabatan2 = document.getElementById("certJabatan2").value.trim();
+            currentCertConfig.nama2 = document.getElementById("certNama2").value.trim();
+            currentCertConfig.jabatan3 = document.getElementById("certJabatan3").value.trim();
+            currentCertConfig.nama3 = document.getElementById("certNama3").value.trim();
+            try {
+                localStorage.setItem(CERT_SETTINGS_KEY, JSON.stringify(currentCertConfig));
+            } catch (err) {
+                showToast("Peringatan Kapasitas", "Ukuran gambar terlalu besar untuk penyimpanan lokal browser.", "warning");
+            }
             closeAdminCertModal();
-            showToast("Pengaturan Tersimpan", "Template E-Sertifikat FASI XIII Kab. Bone telah diperbarui.", "success");
+            showToast("Pengaturan Tersimpan", "Template & 3 penandatangan E-Sertifikat FASI XIII Kab. Bone telah diperbarui.", "success");
         }
 
         function openCertPreviewModal(participantId) {
@@ -5207,143 +5341,170 @@
             document.getElementById("certPreviewModal").classList.add("hidden");
         }
 
-        function renderCertificateToCanvas(p) {
+        function loadImageAsync(src) {
+            return new Promise((resolve) => {
+                if (!src) { resolve(null); return; }
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        async function renderCertificateToCanvas(p) {
             const canvas = document.getElementById("certificateCanvas");
             const ctx = canvas.getContext("2d");
             const W = canvas.width;
             const H = canvas.height;
 
-            const drawForegroundText = () => {
-                ctx.textAlign = "center";
+            const [bgImg, ttd1Img, ttd2Img, ttd3Img] = await Promise.all([
+                loadImageAsync(currentCertConfig.customBgDataUrl),
+                loadImageAsync(currentCertConfig.ttd1DataUrl),
+                loadImageAsync(currentCertConfig.ttd2DataUrl),
+                loadImageAsync(currentCertConfig.ttd3DataUrl)
+            ]);
 
-                ctx.fillStyle = "#064e3b";
-                ctx.font = "bold 28px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("LEMBAGA PEMBINAAN DAN PENGEMBANGAN TK AL-QUR'AN (LPPTKA)", W / 2, 165);
-                ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("BADAN KOMUNIKASI PEMUDA REMAJA MASJID INDONESIA (BKPRMI)", W / 2, 208);
-                ctx.fillStyle = "#b45309";
-                ctx.font = "bold 26px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("KABUPATEN BONE — PROVINSI SULAWESI SELATAN", W / 2, 248);
+            if (bgImg) {
+                ctx.drawImage(bgImg, 0, 0, W, H);
+            } else {
+                ctx.fillStyle = "#fffdf7";
+                ctx.fillRect(0, 0, W, H);
+
+                ctx.strokeStyle = "#064e3b";
+                ctx.lineWidth = 24;
+                ctx.strokeRect(36, 36, W - 72, H - 72);
 
                 ctx.strokeStyle = "#d97706";
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(W / 2 - 420, 275);
-                ctx.lineTo(W / 2 + 420, 275);
-                ctx.stroke();
+                ctx.lineWidth = 8;
+                ctx.strokeRect(62, 62, W - 124, H - 124);
 
-                ctx.fillStyle = "#064e3b";
-                ctx.font = "800 76px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("PIAGAM PENGHARGAAN", W / 2, 370);
+                ctx.strokeStyle = "#047857";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(76, 76, W - 152, H - 152);
 
-                const regNumSuffix = (p.noReg || "001").split("-").pop();
-                ctx.fillStyle = "#475569";
-                ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`Nomor: ${regNumSuffix}/${certSettings.nomorPrefix}`, W / 2, 415);
+                const drawCorner = (cx, cy) => {
+                    ctx.fillStyle = "#d97706";
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+                    ctx.fill();
+                };
+                drawCorner(62, 62);
+                drawCorner(W - 62, 62);
+                drawCorner(62, H - 62);
+                drawCorner(W - 62, H - 62);
+            }
 
+            ctx.textAlign = "center";
+
+            // Header Lembaga
+            ctx.fillStyle = "#064e3b";
+            ctx.font = "bold 28px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("LEMBAGA PEMBINAAN DAN PENGEMBANGAN TK AL-QUR'AN (LPPTKA)", W / 2, 155);
+            ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("BADAN KOMUNIKASI PEMUDA REMAJA MASJID INDONESIA (BKPRMI)", W / 2, 198);
+            ctx.fillStyle = "#b45309";
+            ctx.font = "bold 25px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("KABUPATEN BONE — PROVINSI SULAWESI SELATAN", W / 2, 236);
+
+            ctx.strokeStyle = "#d97706";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - 420, 260);
+            ctx.lineTo(W / 2 + 420, 260);
+            ctx.stroke();
+
+            // Judul Piagam
+            ctx.fillStyle = "#064e3b";
+            ctx.font = "800 72px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("PIAGAM PENGHARGAAN", W / 2, 345);
+
+            const regNumSuffix = (p.noReg || "001").split("-").pop();
+            ctx.fillStyle = "#475569";
+            ctx.font = "600 23px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(`Nomor: ${regNumSuffix}/${currentCertConfig.nomorPrefix}`, W / 2, 388);
+
+            // Redaksi Penghargaan
+            ctx.fillStyle = "#1e293b";
+            ctx.font = "500 27px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("Panitia Daerah Festival Anak Shaleh Indonesia (FASI XIII) Kabupaten Bone Tahun 2027", W / 2, 448);
+            ctx.fillText("memberikan penghargaan dan apresiasi setinggi-tingginya kepada:", W / 2, 486);
+
+            // Nama Peserta
+            ctx.fillStyle = "#064e3b";
+            ctx.font = "800 56px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(p.namaSantri.toUpperCase(), W / 2, 566);
+
+            const nameWidth = ctx.measureText(p.namaSantri.toUpperCase()).width;
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - Math.min(nameWidth / 2 + 30, 650), 585);
+            ctx.lineTo(W / 2 + Math.min(nameWidth / 2 + 30, 650), 585);
+            ctx.stroke();
+
+            ctx.fillStyle = "#334155";
+            ctx.font = "bold 27px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(`Utusan: ${p.namaUnit} — Kecamatan ${p.kecamatan}`, W / 2, 632);
+
+            ctx.fillStyle = "#b45309";
+            ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(`SEBAGAI PESERTA AKTIF JENJANG ${p.jenjangLomba}`, W / 2, 692);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 26px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(`Cabang Lomba: ${p.cabangLomba}`, W / 2, 738);
+
+            ctx.fillStyle = "#475569";
+            ctx.font = "500 22px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("Diselenggarakan pada tanggal 26 – 28 Maret 2027 di Masjid Agung Al-Markaz Al-Ma'arif Watampone.", W / 2, 790);
+
+            // Tempat & Tanggal Terbit (di atas kolom kanan)
+            const signers = [
+                { x: 330, jabatan: currentCertConfig.jabatan1, nama: currentCertConfig.nama1, ttdImg: ttd1Img },
+                { x: W / 2, jabatan: currentCertConfig.jabatan2, nama: currentCertConfig.nama2, ttdImg: ttd2Img },
+                { x: W - 330, jabatan: currentCertConfig.jabatan3, nama: currentCertConfig.nama3, ttdImg: ttd3Img }
+            ];
+
+            ctx.fillStyle = "#1e293b";
+            ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(currentCertConfig.tempatTanggal, signers[2].x, 862);
+
+            const jabatanY = 905;
+            const namaY = 1068;
+
+            signers.forEach(s => {
+                // Jabatan Pejabat
                 ctx.fillStyle = "#1e293b";
-                ctx.font = "500 28px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Panitia Daerah Festival Anak Shaleh Indonesia (FASI XIII) Kabupaten Bone Tahun 2027", W / 2, 480);
-                ctx.fillText("memberikan penghargaan dan apresiasi setinggi-tingginya kepada:", W / 2, 520);
+                ctx.font = "600 21px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText(s.jabatan, s.x, jabatanY);
 
+                // Gambar Tanda Tangan (jika diunggah) di antara Jabatan dan Nama
+                if (s.ttdImg) {
+                    const scale = Math.min(220 / s.ttdImg.width, 95 / s.ttdImg.height);
+                    const drawW = s.ttdImg.width * scale;
+                    const drawH = s.ttdImg.height * scale;
+                    const centerY = (jabatanY + namaY) / 2 - 6;
+                    ctx.drawImage(s.ttdImg, s.x - drawW / 2, centerY - drawH / 2, drawW, drawH);
+                }
+
+                // Nama Pejabat & Garis Bawah
                 ctx.fillStyle = "#064e3b";
-                ctx.font = "800 58px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(p.namaSantri.toUpperCase(), W / 2, 605);
+                ctx.font = "800 22px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText(s.nama, s.x, namaY);
 
-                const nameWidth = ctx.measureText(p.namaSantri.toUpperCase()).width;
-                ctx.strokeStyle = "#f59e0b";
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(W / 2 - Math.min(nameWidth / 2 + 30, 650), 625);
-                ctx.lineTo(W / 2 + Math.min(nameWidth / 2 + 30, 650), 625);
-                ctx.stroke();
-
-                ctx.fillStyle = "#334155";
-                ctx.font = "bold 28px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`Utusan: ${p.namaUnit} — Kecamatan ${p.kecamatan}`, W / 2, 675);
-
-                ctx.fillStyle = "#b45309";
-                ctx.font = "800 34px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`SEBAGAI PESERTA AKTIF JENJANG ${p.jenjangLomba}`, W / 2, 740);
-
-                ctx.fillStyle = "#0f172a";
-                ctx.font = "bold 28px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`Cabang Lomba: ${p.cabangLomba}`, W / 2, 788);
-
-                ctx.fillStyle = "#475569";
-                ctx.font = "500 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Diselenggarakan pada tanggal 26 – 28 Maret 2027 di Masjid Agung Al-Markaz Al-Ma'arif Watampone.", W / 2, 845);
-
-                ctx.fillStyle = "#1e293b";
-                ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(certSettings.tempatTanggal, W - 430, 915);
-
-                const leftX = 430;
-                ctx.fillText(certSettings.jabatan1, leftX, 955);
-                ctx.font = "800 25px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillStyle = "#064e3b";
-                ctx.fillText(certSettings.nama1, leftX, 1105);
+                const signerNameW = Math.min(Math.max(ctx.measureText(s.nama).width + 24, 240), 420);
                 ctx.strokeStyle = "#064e3b";
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(leftX - 210, 1114);
-                ctx.lineTo(leftX + 210, 1114);
+                ctx.moveTo(s.x - signerNameW / 2, namaY + 10);
+                ctx.lineTo(s.x + signerNameW / 2, namaY + 10);
                 ctx.stroke();
+            });
 
-                const rightX = W - 430;
-                ctx.fillStyle = "#1e293b";
-                ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(certSettings.jabatan2, rightX, 955);
-                ctx.font = "800 25px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillStyle = "#064e3b";
-                ctx.fillText(certSettings.nama2, rightX, 1105);
-                ctx.beginPath();
-                ctx.moveTo(rightX - 210, 1114);
-                ctx.lineTo(rightX + 210, 1114);
-                ctx.stroke();
-
-                ctx.fillStyle = "#64748b";
-                ctx.font = "bold 18px monospace";
-                ctx.fillText(`ID Validasi Resmi: ${p.noReg}`, W / 2, 1150);
-            };
-
-            if (certSettings.customBgDataUrl) {
-                const bgImg = new Image();
-                bgImg.onload = () => {
-                    ctx.drawImage(bgImg, 0, 0, W, H);
-                    drawForegroundText();
-                };
-                bgImg.src = certSettings.customBgDataUrl;
-                return;
-            }
-
-            ctx.fillStyle = "#fffdf7";
-            ctx.fillRect(0, 0, W, H);
-
-            ctx.strokeStyle = "#064e3b";
-            ctx.lineWidth = 24;
-            ctx.strokeRect(36, 36, W - 72, H - 72);
-
-            ctx.strokeStyle = "#d97706";
-            ctx.lineWidth = 8;
-            ctx.strokeRect(62, 62, W - 124, H - 124);
-
-            ctx.strokeStyle = "#047857";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(76, 76, W - 152, H - 152);
-
-            const drawCorner = (cx, cy) => {
-                ctx.fillStyle = "#d97706";
-                ctx.beginPath();
-                ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-                ctx.fill();
-            };
-            drawCorner(62, 62);
-            drawCorner(W - 62, 62);
-            drawCorner(62, H - 62);
-            drawCorner(W - 62, H - 62);
-
-            drawForegroundText();
+            // Badge Validasi Digital di bagian bawah tengah agar tidak bertabrakan dengan Penandatangan 2
+            ctx.fillStyle = "#64748b";
+            ctx.font = "bold 17px monospace";
+            ctx.fillText(`ID Validasi Digital Resmi: ${p.noReg} • LPPTKA - BKPRMI Kabupaten Bone`, W / 2, 1142);
         }
 
         function downloadCertificateImage() {
