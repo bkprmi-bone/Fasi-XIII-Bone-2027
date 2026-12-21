@@ -3331,10 +3331,11 @@
             if (!url) return null;
 
             const response = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-            });
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+    });
             return await response.json();
         }
 
@@ -5327,7 +5328,7 @@
                         status: statusBaru,
                         catatan: catatanBaru
                     });
-                    if (!res || res.status !== "success") {
+                    if (!res || (!res.success && res.status !== "success")) {
                         throw new Error(res?.message || "Server tidak mengembalikan status sukses.");
                     }
                 } catch (e) {
